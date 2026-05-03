@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Customer Login | Kitchen Catalogue{% endblock %}
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-7 col-lg-5">
+                <div class="form-card">
+                    <h1 class="mb-3">Customer Login</h1>
+                    <p class="text-muted">Customers can log in after registering, but browsing the catalogue is also public.</p>
+                    <form method="post" class="mt-4">
+                        <div class="mb-3">
+                            <label for="username" class="form-label">Username</label>
+                            <input type="text" class="form-control" id="username" name="username" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="password" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="password" name="password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Login</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

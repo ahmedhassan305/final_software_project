@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Edit Product | Kitchen Catalogue{% endblock %}
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="form-card">
+                    <h1 class="mb-3">Edit Product</h1>
+                    <form method="post" class="row g-3">
+                        <div class="col-md-6">
+                            <label for="name" class="form-label">Product Name</label>
+                            <input type="text" class="form-control" id="name" name="name" value="{{ request.form.get('name', product['name']) }}" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="category" class="form-label">Category</label>
+                            <input type="text" class="form-control" id="category" name="category" value="{{ request.form.get('category', product['category']) }}" required>
+                        </div>
+                        <div class="col-12">
+                            <label for="description" class="form-label">Description</label>
+                            <textarea class="form-control" id="description" name="description" rows="4" required>{{ request.form.get('description', product['description']) }}</textarea>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="price" class="form-label">Price</label>
+                            <input type="number" class="form-control" id="price" name="price" step="0.01" min="0" value="{{ request.form.get('price', product['price']) }}" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="stock_quantity" class="form-label">Stock Quantity</label>
+                            <input type="number" class="form-control" id="stock_quantity" name="stock_quantity" min="0" value="{{ request.form.get('stock_quantity', product['stock_quantity']) }}" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="image_url" class="form-label">Image URL</label>
+                            <input type="url" class="form-control" id="image_url" name="image_url" value="{{ request.form.get('image_url', product['image_url']) }}">
+                        </div>
+                        <div class="col-12 d-flex gap-3">
+                            <button type="submit" class="btn btn-primary">Update Product</button>
+                            <a href="{{ url_for('admin_dashboard') }}" class="btn btn-outline-secondary">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

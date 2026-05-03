@@ -1,0 +1,62 @@
+@startuml
+left to right direction
+skinparam actorStyle awesome
+skinparam shadowing false
+skinparam packageStyle rectangle
+
+actor "Visitor" as Visitor
+actor "Customer" as Customer
+
+rectangle "Kitchen Catalogue Management System" {
+  package "Public Use Cases" {
+    usecase "Browse Home Page" as UC1
+    usecase "Browse Catalogue" as UC2
+    usecase "Search / Filter Products" as UC3
+    usecase "View Product Details" as UC4
+  }
+
+  package "Customer Use Cases" {
+    usecase "Register Account" as UC5
+    usecase "Customer Login" as UC6
+  }
+
+  package "Admin Use Cases" {
+    usecase "Admin Login" as UC7
+    usecase "View Dashboard" as UC8
+    usecase "Add Product" as UC9
+    usecase "Edit Product" as UC10
+    usecase "Delete Product" as UC11
+  }
+}
+
+actor "Admin" as Admin
+
+Visitor --> UC1
+Visitor --> UC2
+Visitor --> UC3
+Visitor --> UC4
+Visitor --> UC5
+Customer --> UC6
+Customer --> UC2
+Customer --> UC3
+Customer --> UC4
+Admin --> UC7
+Admin --> UC8
+Admin --> UC9
+Admin --> UC10
+Admin --> UC11
+
+UC8 .> UC7 : <<include>>
+UC9 .> UC7 : <<include>>
+UC10 .> UC7 : <<include>>
+UC11 .> UC7 : <<include>>
+
+UC1 -[hidden]-> UC2
+UC2 -[hidden]-> UC3
+UC3 -[hidden]-> UC4
+UC5 -[hidden]-> UC6
+UC7 -[hidden]-> UC8
+UC8 -[hidden]-> UC9
+UC9 -[hidden]-> UC10
+UC10 -[hidden]-> UC11
+@enduml

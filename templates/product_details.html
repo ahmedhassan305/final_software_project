@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Product Details | Kitchen Catalogue{% endblock %}
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <img src="{{ product['image_url'] }}" class="detail-image" alt="{{ product['name'] }}">
+            </div>
+            <div class="col-lg-6">
+                <span class="badge bg-secondary-subtle text-dark mb-3">{{ product['category'] }}</span>
+                <h1 class="mb-3">{{ product['name'] }}</h1>
+                <p class="detail-text">{{ product['description'] }}</p>
+                <div class="info-box">
+                    <div class="info-line">
+                        <span>Price</span>
+                        <strong>${{ '%.2f'|format(product['price']) }}</strong>
+                    </div>
+                    <div class="info-line">
+                        <span>Stock Quantity</span>
+                        <strong>{{ product['stock_quantity'] }}</strong>
+                    </div>
+                    <div class="info-line">
+                        <span>Product ID</span>
+                        <strong>#{{ product['id'] }}</strong>
+                    </div>
+                </div>
+                <div class="mt-4 d-flex gap-3">
+                    <a href="{{ url_for('catalogue') }}" class="btn btn-primary">Back to Catalogue</a>
+                    {% if session.get('admin_logged_in') %}
+                        <a href="{{ url_for('edit_product', product_id=product['id']) }}" class="btn btn-outline-secondary">Edit Product</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

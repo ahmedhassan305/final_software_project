@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Home | Kitchen Catalogue{% endblock %}
+{% block content %}
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+                <span class="eyebrow">Simple Flask Project</span>
+                <h1 class="display-5">Kitchen Catalogue Management System</h1>
+                <p class="lead">
+                    A lightweight web application for browsing kitchen products and managing them through a simple admin dashboard.
+                </p>
+                <div class="d-flex flex-wrap gap-3 mt-4">
+                    <a href="{{ url_for('catalogue') }}" class="btn btn-primary btn-lg">Browse Catalogue</a>
+                    <a href="{{ url_for('admin_login') }}" class="btn btn-outline-light btn-lg">Admin Login</a>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="hero-card">
+                    <h3>Core Features</h3>
+                    <ul class="list-unstyled mt-3 mb-0">
+                        <li>Browse product catalogue</li>
+                        <li>Search by product name or category</li>
+                        <li>View product details</li>
+                        <li>Simple customer registration and login</li>
+                        <li>Admin add, edit, and delete products</li>
+                        <li>SQLite data storage with seed records</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="section-heading">
+            <h2>Product Categories</h2>
+            <p>These categories are loaded from the database.</p>
+        </div>
+        <div class="row g-3">
+            {% for category in categories %}
+                <div class="col-6 col-md-4 col-lg-3">
+                    <a class="category-tile" href="{{ url_for('catalogue', category=category) }}">{{ category }}</a>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="pb-5">
+    <div class="container">
+        <div class="section-heading">
+            <h2>Featured Products</h2>
+            <p>Sample products help the application look complete on first run.</p>
+        </div>
+        <div class="row g-4">
+            {% for product in featured_products %}
+                <div class="col-md-6 col-xl-3">
+                    <div class="card product-card h-100">
+                        <img src="{{ product['image_url'] }}" class="card-img-top" alt="{{ product['name'] }}">
+                        <div class="card-body d-flex flex-column">
+                            <span class="badge bg-secondary-subtle text-dark mb-2">{{ product['category'] }}</span>
+                            <h5 class="card-title">{{ product['name'] }}</h5>
+                            <p class="card-text">{{ product['description'][:90] }}{% if product['description']|length > 90 %}...{% endif %}</p>
+                            <div class="mt-auto d-flex justify-content-between align-items-center">
+                                <span class="price-tag">${{ '%.2f'|format(product['price']) }}</span>
+                                <a href="{{ url_for('product_details', product_id=product['id']) }}" class="btn btn-sm btn-outline-primary">View</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

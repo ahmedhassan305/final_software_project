@@ -1,0 +1,28 @@
+@startuml
+start
+:Open catalogue page;
+:Load products from database;
+
+if (Search keyword entered?) then (yes)
+  :Filter by name or category;
+else (no)
+  :Show all products;
+endif
+
+if (Category selected?) then (yes)
+  :Apply category filter;
+else (no)
+  :Keep current list;
+endif
+
+:Display matching products;
+
+if (User selects product?) then (yes)
+  :Open product details page;
+  :Display full product information;
+else (no)
+  :Stay on catalogue page;
+endif
+
+stop
+@enduml

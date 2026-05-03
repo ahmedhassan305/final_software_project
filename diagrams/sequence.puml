@@ -1,0 +1,26 @@
+@startuml
+actor Admin
+participant "Browser" as Browser
+participant "Flask App" as App
+database "SQLite Database" as DB
+
+Admin -> Browser : Open add product page
+Browser -> App : GET /admin/products/add
+App --> Browser : Render add_product.html
+
+Admin -> Browser : Submit product form
+Browser -> App : POST /admin/products/add\n(name, category, description, price, image_url, stock)
+App -> App : Validate form data
+
+alt Valid input
+  App -> DB : INSERT INTO products (...)
+  DB --> App : Success
+  App --> Browser : Redirect to /admin/dashboard
+  Browser -> App : GET /admin/dashboard
+  App -> DB : SELECT * FROM products
+  DB --> App : Product list
+  App --> Browser : Updated dashboard page
+else Invalid input
+  App --> Browser : Re-render form with error messages
+end
+@enduml

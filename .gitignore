@@ -1,0 +1,25 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local runtime data
+*.db
+*.sqlite
+*.sqlite3
+
+# Flask/local environment
+.env
+.flaskenv
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

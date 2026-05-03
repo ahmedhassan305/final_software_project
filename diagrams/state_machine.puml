@@ -1,0 +1,13 @@
+@startuml
+title Product Lifecycle State Machine
+
+[*] --> Created
+Created --> Available : admin adds valid product
+Available --> Updated : admin edits product
+Updated --> Available : save changes
+Available --> OutOfStock : stock quantity becomes 0
+OutOfStock --> Available : admin increases stock
+Available --> Deleted : admin deletes product
+OutOfStock --> Deleted : admin deletes product
+Deleted --> [*]
+@enduml
