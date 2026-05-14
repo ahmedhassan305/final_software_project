@@ -1,6 +1,15 @@
 # Kitchen Catalogue Management System
 
-This project is a simple student-level Flask web application for managing a kitchen product catalogue. Users can browse products, search the catalogue, view product details, and an admin can add, edit, and delete products.
+Flask web application for managing a kitchen product catalogue, built as a complete software engineering course project with working CRUD flows, customer/admin screens, SQLite persistence, automated tests, UML diagrams, and a written SDLC report.
+
+The GitHub repository name is still `final_software_project`, but the real project is the **Kitchen Catalogue Management System**. The README intentionally leads with the product name so hiring reviewers understand the work before seeing the coursework-style repo name.
+
+## Hiring Signal
+
+- Implements a complete catalogue workflow instead of isolated pages.
+- Includes admin product management, customer registration/login screens, search, category filtering, and product details.
+- Ships with test cases, UML diagrams, and a formal report, which makes it easy to evaluate the design process.
+- Keeps runtime data (`database.db`) out of Git while auto-creating sample data on first run.
 
 ## Main Features
 
